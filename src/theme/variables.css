@@ -1,0 +1,102 @@
+/**
+ * Tema visual do Vacina Kids.
+ * Paleta obrigatória do desafio:
+ *   --ion-color-primary   #ABC270  (verde-oliva)  -> em dia / sucesso
+ *   --ion-color-secondary #FEC868  (amarelo)      -> atenção / pendente
+ *   --ion-color-tertiary  #FDA769  (laranja)      -> alerta / atrasado
+ *   --ion-color-dark      #473C33  (marrom)       -> texto, contraste, headers
+ *
+ * Texto sobre as cores claras (primary/secondary/tertiary) usa o marrom escuro
+ * em vez de branco, pois o contraste de branco sobre essas cores não atende WCAG AA.
+ */
+
+:root {
+  /* Primary - verde-oliva */
+  --ion-color-primary: #abc270;
+  --ion-color-primary-rgb: 171, 194, 112;
+  --ion-color-primary-contrast: #473c33;
+  --ion-color-primary-contrast-rgb: 71, 60, 51;
+  --ion-color-primary-shade: #97ab63;
+  --ion-color-primary-tint: #b4c97f;
+
+  /* Secondary - amarelo */
+  --ion-color-secondary: #fec868;
+  --ion-color-secondary-rgb: 254, 200, 104;
+  --ion-color-secondary-contrast: #473c33;
+  --ion-color-secondary-contrast-rgb: 71, 60, 51;
+  --ion-color-secondary-shade: #e0b05c;
+  --ion-color-secondary-tint: #fece78;
+
+  /* Tertiary - laranja */
+  --ion-color-tertiary: #fda769;
+  --ion-color-tertiary-rgb: 253, 167, 105;
+  --ion-color-tertiary-contrast: #473c33;
+  --ion-color-tertiary-contrast-rgb: 71, 60, 51;
+  --ion-color-tertiary-shade: #df935c;
+  --ion-color-tertiary-tint: #fdb078;
+
+  /* Success - reaproveita o verde-oliva (vacina aplicada) */
+  --ion-color-success: #abc270;
+  --ion-color-success-rgb: 171, 194, 112;
+  --ion-color-success-contrast: #473c33;
+  --ion-color-success-contrast-rgb: 71, 60, 51;
+  --ion-color-success-shade: #97ab63;
+  --ion-color-success-tint: #b4c97f;
+
+  /* Warning - amarelo (pendente, ainda não venceu) */
+  --ion-color-warning: #fec868;
+  --ion-color-warning-rgb: 254, 200, 104;
+  --ion-color-warning-contrast: #473c33;
+  --ion-color-warning-contrast-rgb: 71, 60, 51;
+  --ion-color-warning-shade: #e0b05c;
+  --ion-color-warning-tint: #fece78;
+
+  /* Danger - laranja (atrasada). Mantém a paleta sem recorrer a vermelho. */
+  --ion-color-danger: #fda769;
+  --ion-color-danger-rgb: 253, 167, 105;
+  --ion-color-danger-contrast: #473c33;
+  --ion-color-danger-contrast-rgb: 71, 60, 51;
+  --ion-color-danger-shade: #df935c;
+  --ion-color-danger-tint: #fdb078;
+
+  /* Dark - marrom escuro (texto, headers, contraste) */
+  --ion-color-dark: #473c33;
+  --ion-color-dark-rgb: 71, 60, 51;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #3e342c;
+  --ion-color-dark-tint: #594e46;
+
+  /* Medium / Light: neutros derivados do marrom, para manter coesão com a paleta */
+  --ion-color-medium: #9a8f86;
+  --ion-color-medium-rgb: 154, 143, 134;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #887e76;
+  --ion-color-medium-tint: #a59b93;
+
+  --ion-color-light: #fbf8f3;
+  --ion-color-light-rgb: 251, 248, 243;
+  --ion-color-light-contrast: #473c33;
+  --ion-color-light-contrast-rgb: 71, 60, 51;
+  --ion-color-light-shade: #dddad6;
+  --ion-color-light-tint: #fbf9f5;
+
+  /* Fundo geral do app: bege bem claro, quente, sem ser branco puro */
+  --ion-background-color: #fbf8f3;
+  --ion-background-color-rgb: 251, 248, 243;
+  --ion-text-color: #473c33;
+  --ion-text-color-rgb: 71, 60, 51;
+
+  --ion-toolbar-background: #fbf8f3;
+  --ion-item-background: #ffffff;
+
+  /* Tokens próprios do app (status vacinal e tipografia) */
+  --vk-status-aplicada: #abc270;
+  --vk-status-pendente: #fec868;
+  --vk-status-atrasada: #fda769;
+  --vk-font-display: 'Fredoka', sans-serif;
+  --vk-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vk-radius-card: 18px;
+  --vk-radius-pill: 999px;
+}

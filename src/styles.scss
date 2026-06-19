@@ -1,0 +1,67 @@
+/* Core CSS necessário para o Ionic funcionar corretamente */
+@import "@ionic/angular/css/core.css";
+
+/* CSS básico para apps Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+
+/* Classes utilitárias opcionais do Ionic */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+
+/* Tema do app (paleta obrigatória + tokens) */
+@import "./theme/variables.css";
+
+html,
+body {
+  height: 100%;
+  font-family: var(--vk-font-body);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+ion-card-title,
+.vk-display {
+  font-family: var(--vk-font-display);
+  font-weight: 600;
+  color: var(--ion-color-dark);
+}
+
+ion-content {
+  --padding-bottom: 24px;
+}
+
+/* Container central para telas em telas largas (tablet/desktop) */
+.vk-page {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Compensa a barra de navegação fixa (bottom no mobile, lateral em telas largas) */
+ion-content {
+  --padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  ion-content {
+    --padding-start: 96px;
+    --padding-bottom: 32px;
+  }
+
+  ion-header {
+    margin-inline-start: 96px;
+  }
+}
+
