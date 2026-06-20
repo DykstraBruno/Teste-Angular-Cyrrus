@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/campanhas" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="vk-display">Campanha</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (campaign(); as c) {
+    <div class="vk-page vk-campaign-detail">
+      <section class="vk-hero">
+        <div class="vk-hero__icon">
+          <ion-icon name="megaphone-outline"></ion-icon>
+        </div>
+        @if (isActive()) {
+          <span class="vk-hero__tag vk-hero__tag--active">Campanha ativa</span>
+        } @else {
+          <span class="vk-hero__tag">Em breve</span>
+        }
+        <h1>{{ c.title }}</h1>
+        <p>{{ c.description }}</p>
+      </section>
+
+      <section class="vk-info-card">
+        <div class="vk-info-row">
+          <ion-icon name="people-outline"></ion-icon>
+          <div>
+            <strong>Público-alvo</strong>
+            <span>{{ c.targetAudience }}</span>
+          </div>
+        </div>
+
+        <div class="vk-info-row">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <div>
+            <strong>Período</strong>
+            <span>{{ c.startDate | date: 'dd/MM/yyyy' }} até {{ c.endDate | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="vk-info-row">
+          <ion-icon name="location-outline"></ion-icon>
+          <div>
+            <strong>Locais de aplicação</strong>
+            <span>{{ c.locations.join(', ') }}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="vk-display">Campanhas de vacinação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="vk-page vk-campaigns">
+    <div class="vk-campaign-list">
+      @for (campaign of campaigns(); track campaign.id) {
+        <button class="vk-campaign-card" type="button" (click)="openCampaign(campaign.id)">
+          <div class="vk-campaign-card__icon">
+            <ion-icon name="megaphone-outline"></ion-icon>
+          </div>
+
+          <div class="vk-campaign-card__body">
+            <div class="vk-campaign-card__header">
+              <h2>{{ campaign.title }}</h2>
+              @if (campaign.active) {
+                <span class="vk-campaign-card__tag vk-campaign-card__tag--active">Ativa</span>
+              } @else {
+                <span class="vk-campaign-card__tag">Em breve</span>
+              }
+            </div>
+            <p class="vk-campaign-card__audience">{{ campaign.targetAudience }}</p>
+            <p class="vk-campaign-card__dates">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ campaign.startDate | date: 'dd/MM' }} a {{ campaign.endDate | date: 'dd/MM/yyyy' }}
+            </p>
+          </div>
+
+          <ion-icon name="chevron-forward-outline" class="vk-campaign-card__chevron"></ion-icon>
+        </button>
+      } @empty {
+        <div class="vk-empty">
+          <p>Nenhuma campanha cadastrada no momento.</p>
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>
