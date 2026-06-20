@@ -1,0 +1,30 @@
+.vk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--vk-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--vk-font-body);
+  white-space: nowrap;
+
+  ion-icon {
+    font-size: 14px;
+  }
+
+  &--aplicada {
+    background: rgba(171, 194, 112, 0.22);
+    color: #5c7032;
+  }
+
+  &--pendente {
+    background: rgba(254, 200, 104, 0.28);
+    color: #8a6a1f;
+  }
+
+  &--atrasada {
+    background: rgba(253, 167, 105, 0.28);
+    color: #a15523;
+  }
+}

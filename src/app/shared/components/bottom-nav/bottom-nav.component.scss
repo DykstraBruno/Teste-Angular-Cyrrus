@@ -1,0 +1,60 @@
+.vk-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #ffffff;
+  border-top: 1px solid rgba(71, 60, 51, 0.08);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 1000;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--ion-color-medium);
+    font-family: var(--vk-font-body);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 20px;
+    border-radius: var(--vk-radius-pill);
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    ion-icon {
+      font-size: 22px;
+    }
+
+    &--active {
+      color: var(--ion-color-dark);
+      background: var(--ion-color-primary);
+    }
+  }
+}
+
+/* Em telas largas (tablet/desktop), a navegação vira uma barra lateral fixa à esquerda */
+@media (min-width: 768px) {
+  .vk-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    width: 96px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 32px 0;
+    border-top: none;
+    border-right: 1px solid rgba(71, 60, 51, 0.08);
+
+    &__item {
+      width: 72px;
+      padding: 10px 0;
+    }
+  }
+}

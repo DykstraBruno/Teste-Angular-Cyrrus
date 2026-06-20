@@ -1,0 +1,36 @@
+<svg
+  [attr.width]="size"
+  [attr.height]="size"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  class="vk-ring"
+  role="img"
+  [attr.aria-label]="displayPercent() + '% das vacinas em dia'"
+>
+  <circle
+    class="vk-ring__track"
+    [attr.cx]="size / 2"
+    [attr.cy]="size / 2"
+    [attr.r]="radius()"
+    [attr.stroke-width]="strokeWidth"
+    fill="none"
+  ></circle>
+  <circle
+    class="vk-ring__value"
+    [class.vk-ring__value--alert]="hasAlert"
+    [attr.cx]="size / 2"
+    [attr.cy]="size / 2"
+    [attr.r]="radius()"
+    [attr.stroke-width]="strokeWidth"
+    fill="none"
+    [attr.stroke-dasharray]="circumference()"
+    [attr.stroke-dashoffset]="dashOffset()"
+    [attr.transform]="'rotate(-90 ' + size / 2 + ' ' + size / 2 + ')'"
+  ></circle>
+  <text
+    class="vk-ring__label"
+    [attr.x]="size / 2"
+    [attr.y]="size / 2"
+    text-anchor="middle"
+    dominant-baseline="central"
+  >{{ displayPercent() }}%</text>
+</svg>
