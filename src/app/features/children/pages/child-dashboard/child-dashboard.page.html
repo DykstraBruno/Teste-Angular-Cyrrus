@@ -1,0 +1,120 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/criancas" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="vk-display">{{ child()?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="vk-page vk-dashboard">
+    <section class="vk-summary-card">
+      <div class="vk-summary-card__avatar" [style.background]="child()?.avatarColor">
+        <span>{{ child()?.avatarEmoji }}</span>
+      </div>
+
+      <div class="vk-summary-card__info">
+        <h1>{{ child()?.name }}</h1>
+        <p>{{ ageLabel() }}</p>
+      </div>
+
+      <app-progress-ring
+        [percent]="percentComplete()"
+        [hasAlert]="summary().atrasada > 0"
+        [size]="72"
+        [strokeWidth]="7"
+      ></app-progress-ring>
+    </section>
+
+    <div class="vk-stats">
+      <div class="vk-stat vk-stat--aplicada">
+        <strong>{{ summary().aplicada }}</strong>
+        <span>Aplicadas</span>
+      </div>
+      <div class="vk-stat vk-stat--pendente">
+        <strong>{{ summary().pendente }}</strong>
+        <span>Pendentes</span>
+      </div>
+      <div class="vk-stat vk-stat--atrasada">
+        <strong>{{ summary().atrasada }}</strong>
+        <span>Atrasadas</span>
+      </div>
+    </div>
+
+    @if (overdueDoses().length > 0) {
+      <section class="vk-section vk-section--alert">
+        <div class="vk-section__header">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <h2>Pendências que precisam de atenção</h2>
+        </div>
+        <div class="vk-dose-list">
+          @for (view of overdueDoses(); track view.doseSchedule.id) {
+            <button
+              class="vk-dose-row"
+              type="button"
+              (click)="openVaccine(view.doseSchedule.id)"
+            >
+              <div class="vk-dose-row__text">
+                <strong>{{ view.vaccine.shortName }}</strong>
+                <span>{{ view.doseSchedule.doseLabel }} · prevista para {{ view.expectedDate | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              <app-status-badge [status]="view.status"></app-status-badge>
+              <ion-icon name="chevron-forward-outline" class="vk-dose-row__chevron"></ion-icon>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    @if (upcomingDoses().length > 0) {
+      <section class="vk-section">
+        <div class="vk-section__header">
+          <h2>Próximas vacinas</h2>
+        </div>
+        <div class="vk-dose-list">
+          @for (view of upcomingDoses(); track view.doseSchedule.id) {
+            <button
+              class="vk-dose-row"
+              type="button"
+              (click)="openVaccine(view.doseSchedule.id)"
+            >
+              <div class="vk-dose-row__text">
+                <strong>{{ view.vaccine.shortName }}</strong>
+                <span>{{ view.doseSchedule.doseLabel }} · prevista para {{ view.expectedDate | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              <app-status-badge [status]="view.status"></app-status-badge>
+              <ion-icon name="chevron-forward-outline" class="vk-dose-row__chevron"></ion-icon>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <div class="vk-quick-links">
+      <a class="vk-quick-link" [routerLink]="['/criancas', child()?.id, 'historico']">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <div>
+          <strong>Histórico vacinal completo</strong>
+          <span>Veja todas as doses, aplicadas ou não</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="vk-quick-link__chevron"></ion-icon>
+      </a>
+
+      <a class="vk-quick-link" routerLink="/campanhas">
+        <ion-icon name="megaphone-outline"></ion-icon>
+        <div>
+          <strong>Campanhas de vacinação</strong>
+          <span>
+            @if (activeCampaignsCount() > 0) {
+              {{ activeCampaignsCount() }} ativa(s) para essa idade
+            } @else {
+              Veja as campanhas disponíveis
+            }
+          </span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="vk-quick-link__chevron"></ion-icon>
+      </a>
+    </div>
+  </div>
+</ion-content>

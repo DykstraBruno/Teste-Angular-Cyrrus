@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="vk-display">Minhas crianças</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="vk-page vk-list-page">
+    <p class="vk-list-page__intro">
+      Acompanhe a carteira de vacinação de cada criança da família, separadamente.
+    </p>
+
+    <div class="vk-child-cards">
+      @for (card of cards(); track card.id) {
+        <button class="vk-child-card" type="button" (click)="openChild(card.id)">
+          <div class="vk-child-card__avatar" [style.background]="card.avatarColor">
+            <span>{{ card.avatarEmoji }}</span>
+          </div>
+
+          <div class="vk-child-card__info">
+            <h2>{{ card.name }}</h2>
+            <p>{{ card.ageLabel }}</p>
+
+            @if (card.hasOverdue) {
+              <span class="vk-child-card__alert">
+                {{ card.overdueCount }} {{ card.overdueCount === 1 ? 'vacina atrasada' : 'vacinas atrasadas' }}
+              </span>
+            } @else {
+              <span class="vk-child-card__ok">Vacinação em dia</span>
+            }
+          </div>
+
+          <app-progress-ring
+            [percent]="card.percentComplete"
+            [hasAlert]="card.hasOverdue"
+            [size]="56"
+            [strokeWidth]="6"
+          ></app-progress-ring>
+
+          <ion-icon name="chevron-forward-outline" class="vk-child-card__chevron" aria-hidden="true"></ion-icon>
+        </button>
+      } @empty {
+        <div class="vk-empty">
+          <p>Nenhuma criança cadastrada ainda.</p>
+          <p>Toque no botão abaixo para adicionar a primeira.</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="vk-fab">
+    <ion-fab-button (click)="goToNewChild()" aria-label="Adicionar criança">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
