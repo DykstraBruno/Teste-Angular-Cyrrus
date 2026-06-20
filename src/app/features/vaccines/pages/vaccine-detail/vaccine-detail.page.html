@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/criancas/' + child()?.id" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="vk-display">Detalhe da vacina</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (doseView(); as view) {
+    <div class="vk-page vk-vaccine-detail">
+      <section class="vk-hero">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <h1>{{ view.vaccine.name }}</h1>
+        <p>{{ view.doseSchedule.doseLabel }}</p>
+        <app-status-badge [status]="view.status"></app-status-badge>
+      </section>
+
+      <section class="vk-info-card">
+        <div class="vk-info-row">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <div>
+            <strong>Data prevista</strong>
+            <span>{{ view.expectedDate | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        @if (view.application) {
+          <div class="vk-info-row">
+            <ion-icon name="medical-outline"></ion-icon>
+            <div>
+              <strong>Data de aplicação</strong>
+              <span>{{ view.application.appliedDate | date: 'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+
+          @if (view.application.location) {
+            <div class="vk-info-row">
+              <ion-icon name="location-outline"></ion-icon>
+              <div>
+                <strong>Local</strong>
+                <span>{{ view.application.location }}</span>
+              </div>
+            </div>
+          }
+        }
+      </section>
+
+      <section class="vk-description-card">
+        <h2>Sobre a vacina</h2>
+        <p>{{ view.vaccine.description }}</p>
+
+        <h3>Protege contra</h3>
+        <div class="vk-tags">
+          @for (disease of view.vaccine.diseasesPrevented; track disease) {
+            <span class="vk-tag">{{ disease }}</span>
+          }
+        </div>
+      </section>
+
+      @if (view.status === 'atrasada') {
+        <div class="vk-alert-box">
+          <p>
+            Essa dose já passou da data prevista e ainda não foi registrada como aplicada.
+            Procure a unidade de saúde mais próxima para regularizar a caderneta.
+          </p>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,58 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/criancas/' + child()?.id" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="vk-display">Histórico vacinal</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="vk-filter-toolbar">
+    <ion-segment
+      [value]="filter()"
+      (ionChange)="onFilterChange($event.detail.value)"
+      scrollable="true"
+    >
+      <ion-segment-button value="todas">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="aplicada">
+        <ion-label>Aplicadas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendente">
+        <ion-label>Pendentes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="atrasada">
+        <ion-label>Atrasadas</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="vk-page vk-history">
+    <p class="vk-history__child-name">{{ child()?.name }}</p>
+
+    <div class="vk-dose-list">
+      @for (view of filteredDoses(); track view.doseSchedule.id) {
+        <button class="vk-dose-row" type="button" (click)="openVaccine(view.doseSchedule.id)">
+          <div class="vk-dose-row__text">
+            <strong>{{ view.vaccine.shortName }}</strong>
+            <span>{{ view.doseSchedule.doseLabel }}</span>
+            <span class="vk-dose-row__date">
+              @if (view.application) {
+                Aplicada em {{ view.application.appliedDate | date: 'dd/MM/yyyy' }}
+              } @else {
+                Prevista para {{ view.expectedDate | date: 'dd/MM/yyyy' }}
+              }
+            </span>
+          </div>
+          <app-status-badge [status]="view.status"></app-status-badge>
+          <ion-icon name="chevron-forward-outline" class="vk-dose-row__chevron"></ion-icon>
+        </button>
+      } @empty {
+        <div class="vk-empty">
+          <p>Nenhuma vacina encontrada para esse filtro.</p>
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>
