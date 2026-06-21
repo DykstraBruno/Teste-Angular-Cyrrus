@@ -2,6 +2,8 @@
 
 Aplicação para acompanhamento da jornada de vacinação infantil, desenvolvida com **Ionic Framework + Angular** (standalone components), como solução para o desafio técnico de plataforma de saúde infantil.
 
+🔗 **Deploy:** https://teste-angular-cyrrus-dojv.vercel.app/criancas
+
 ## Como rodar
 
 Pré-requisitos: Node.js 18+ e npm.
